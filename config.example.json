@@ -1,0 +1,32 @@
+{
+  "_docs": "See README.md for full setup guide. Copy this file to one of: ./config.json, ~/.copilot/slackpilot-config.json, or ~/.copilot/slackpilot/config.json",
+
+  "slack": {
+    "_docs": "Slack app credentials from https://api.slack.com/apps",
+    "botToken": "xoxb-your-bot-token",
+    "appToken": "xapp-your-app-level-token"
+  },
+
+  "copilot": {
+    "_docs_cliPath": "Path to the Copilot CLI binary. Defaults to 'copilot' (assumes it's on PATH).",
+    "cliPath": "copilot",
+
+    "_docs_workDir": "Working directory for Copilot sessions. This is where Copilot will read/write files.",
+    "workDir": "C:\\your\\project"
+  },
+
+  "_docs_permissionPolicy": "Controls how Copilot tool-use requests are handled. 'auto-approve' grants all tool calls automatically. 'deny' rejects them all. 'ask' posts the request to the Slack thread and waits for the user to approve or deny interactively. Default: 'auto-approve'.",
+  "permissionPolicy": "auto-approve",
+
+  "_docs_maxSessions": "Maximum number of concurrent Copilot sessions (each is a child process). When the limit is reached, the least recently used session is evicted. Default: 5.",
+  "maxSessions": 5,
+
+  "_docs_sessionCreationTimeoutMs": "How long (ms) to wait for a new Copilot CLI process to start and complete its ACP handshake. Prevents users from waiting forever if the CLI hangs during startup. Increase if your system is slow to spawn processes. Default: 60000 (1 minute).",
+  "sessionCreationTimeoutMs": 60000,
+
+  "_docs_sessionIdleTtlMs": "How long (ms) an inactive session stays alive before being automatically cleaned up. Each session holds an OS process and memory, so this prevents resource buildup from abandoned conversations. A background sweep checks every 60 seconds. Set to 0 to disable (sessions live until evicted or manually reset). Default: 172800000 (48 hours).",
+  "sessionIdleTtlMs": 172800000,
+
+  "_docs_permissionTimeoutMs": "When permissionPolicy is 'ask', how long (ms) to wait for the user to approve or deny a tool-use request before automatically denying it. Default: 120000 (2 minutes).",
+  "permissionTimeoutMs": 120000
+}

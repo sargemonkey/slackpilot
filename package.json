@@ -1,0 +1,55 @@
+{
+  "name": "@sujacob/slackpilot",
+  "version": "1.0.0",
+  "description": "Control GitHub Copilot CLI from Slack via ACP",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "slackpilot": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "config.example.json",
+    ".env.example",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "npx concurrently \"tsc --watch\" \"node --watch dist/index.js\"",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sargemonkey/slackpilot.git"
+  },
+  "homepage": "https://github.com/sargemonkey/slackpilot#readme",
+  "bugs": {
+    "url": "https://github.com/sargemonkey/slackpilot/issues"
+  },
+  "author": "Suraj Jacob",
+  "keywords": [
+    "copilot",
+    "slack",
+    "acp",
+    "agent",
+    "github-copilot",
+    "slack-bot",
+    "copilot-cli",
+    "agent-client-protocol"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.17.1",
+    "@slack/bolt": "^4.1.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
